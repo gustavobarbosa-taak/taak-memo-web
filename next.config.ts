@@ -1,14 +1,26 @@
 import type { NextConfig } from "next";
 
+const designSystem = "./node_modules/labs-web-components/src";
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  compiler: {
+    styledComponents: true,
+  },
+  transpilePackages: ["labs-web-components"],
   turbopack: {
+    // Aliases internos do labs-web-components (os mesmos do vite.config.ts de lá).
+    resolveAlias: {
+      "@global/*": `${designSystem}/global/*`,
+      "@components/*": `${designSystem}/components/*`,
+      "@icons/*": `${designSystem}/assets/icons/*`,
+      "@assets/*": `${designSystem}/assets/*`,
+    },
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+      "*.svg": {
+        loaders: ["@svgr/webpack"],
+        as: "*.js",
       },
     },
   },

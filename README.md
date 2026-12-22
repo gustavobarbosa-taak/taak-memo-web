@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Taak Memo Web
 
-## Getting Started
+Versão web do Taak Memo (apontamento de horas, reembolsos e horas extras). Por enquanto as telas usam
+dados mockados (`src/mocks`), só para visualização.
 
-First, run the development server:
+## Rodar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre em http://localhost:3000 (redireciona para `/login`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 16 (App Router) + React 19 + TypeScript
+- styled-components com os componentes do design system
+  [`labs-web-components`](https://github.com/grupo-taak/labs-web-components), instalado do GitHub e
+  fixado num commit da branch `dev` (`package.json`)
+- Tema: `src/theme` aplica a paleta e a fonte (General Sans) do Memo sobre o tema do design system
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/         rotas (cada page.tsx só renderiza uma tela)
+  screens/     telas (index.tsx + styles.ts)
+  components/  componentes do app (AppShell, AddMenu, PageHeader…)
+  mocks/       dados falsos
+  theme/       paleta e tema
+docs/fluxos.md mapa dos fluxos do app mobile e das rotas web
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design system
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O `next.config.ts` repete os aliases do `labs-web-components` (`@global`, `@components`, `@icons`,
+`@assets`) e transforma SVG em componente (`@svgr/webpack`). No kit, o botão `primary` é neutro; a cor
+da marca do Memo (azul) é a variante `accent`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para atualizar o design system, troque o commit em `package.json` e rode `npm install`.
